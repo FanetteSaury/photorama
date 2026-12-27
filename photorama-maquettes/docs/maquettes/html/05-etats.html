@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photorama · états de la recherche</title>
+<!-- Maquette statique exportée du canevas Photorama : à lire pour les mesures et les couleurs, pas à copier telle quelle dans Angular. -->
+<style>
+@font-face{font-family:'Schibsted Grotesk';font-weight:400 700;src:url(fonts/schibsted-grotesk-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Schibsted Grotesk';font-weight:400 700;src:url(fonts/schibsted-grotesk-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Newsreader';font-weight:400;src:url(fonts/newsreader-latin-standard-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Newsreader';font-weight:400;src:url(fonts/newsreader-latin-ext-standard-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Newsreader';font-style:italic;font-weight:400;src:url(fonts/newsreader-latin-standard-italic.woff2) format('woff2')}
+
+body{margin:0;background:#ffffff}
+a{color:#111111;text-underline-offset:5px}a:hover{text-decoration-thickness:2px}
+input,button{font:inherit}
+input::placeholder{color:#757575}
+.btn-o:hover{background:#111111;color:#ffffff}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #c8321f;outline-offset:3px}
+
+
+</style>
+</head>
+<body>
+
+<div style="width: 100%; min-height: 2399px; background: #ffffff; color: #111111; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 16px; line-height: 1.5; box-sizing: border-box; display: flex; flex-direction: column">
+  <header style="border-bottom: 1px solid #e4e4e4">
+    <div style="max-width: 1320px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
+      <a href="01-accueil.html" style="display: inline-flex; align-items: center; gap: 10px; border: 2px solid #111111; padding: 6px 12px; text-decoration: none; font-weight: 600; font-size: 20px; letter-spacing: 3px">PHOTORAMA<span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: #c8321f"></span></a>
+      <a href="02-grille.html" style="font-size: 15px">← Retour à la recherche</a>
+    </div>
+  </header>
+  <main style="flex: 1; max-width: 1320px; width: 100%; margin: 0 auto; padding: 40px 24px 64px; box-sizing: border-box; display: flex; flex-direction: column; gap: 56px">
+    <section aria-label="État chargement">
+      <p style="margin: 0 0 14px; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: #c8321f">État 1 · chargement</p>
+      <div role="status" style="display: flex; align-items: center; gap: 12px; margin-bottom: 18px; font-size: 15px; color: #5e5e5e"><span aria-hidden="true" style="width: 16px; height: 16px; border: 2px solid #d0d0d0; border-top-color: #111111; border-radius: 50%"></span>Chargement des photos…</div>
+      <ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px"><li aria-hidden="true" style="border: 1px solid #e4e4e4"><span style="display: block; height: 196px; background: #f7f7f5"></span><span style="display: block; padding: 14px"><span style="display: block; width: 70%; height: 12px; background: #ececea"></span><span style="display: block; width: 45%; height: 10px; margin-top: 8px; background: #f2f2f0"></span></span></li><li aria-hidden="true" style="border: 1px solid #e4e4e4"><span style="display: block; height: 196px; background: #f7f7f5"></span><span style="display: block; padding: 14px"><span style="display: block; width: 70%; height: 12px; background: #ececea"></span><span style="display: block; width: 45%; height: 10px; margin-top: 8px; background: #f2f2f0"></span></span></li><li aria-hidden="true" style="border: 1px solid #e4e4e4"><span style="display: block; height: 196px; background: #f7f7f5"></span><span style="display: block; padding: 14px"><span style="display: block; width: 70%; height: 12px; background: #ececea"></span><span style="display: block; width: 45%; height: 10px; margin-top: 8px; background: #f2f2f0"></span></span></li><li aria-hidden="true" style="border: 1px solid #e4e4e4"><span style="display: block; height: 196px; background: #f7f7f5"></span><span style="display: block; padding: 14px"><span style="display: block; width: 70%; height: 12px; background: #ececea"></span><span style="display: block; width: 45%; height: 10px; margin-top: 8px; background: #f2f2f0"></span></span></li><li aria-hidden="true" style="border: 1px solid #e4e4e4"><span style="display: block; height: 196px; background: #f7f7f5"></span><span style="display: block; padding: 14px"><span style="display: block; width: 70%; height: 12px; background: #ececea"></span><span style="display: block; width: 45%; height: 10px; margin-top: 8px; background: #f2f2f0"></span></span></li></ol>
+    </section>
+
+    <section aria-label="État aucun résultat" style="border-top: 1px solid #e4e4e4; padding-top: 40px">
+      <p style="margin: 0 0 14px; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: #c8321f">État 2 · aucun résultat</p>
+      <div style="position: relative; display: flex; align-items: center; min-height: 420px; padding: 48px; box-sizing: border-box; overflow: hidden; background: #17110e">
+        <img src="images/negatifs-bande.jpg" alt="" aria-hidden="true" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 52%">
+        <div role="status" style="position: relative; width: 100%; max-width: 640px; padding: 32px 36px; box-sizing: border-box; background: #ffffff; box-shadow: 0 24px 48px rgba(0,0,0,0.28)">
+        <h2 style="margin: 0; font-size: 28px; font-weight: 400">Aucune photo pour « ztqxw ».</h2>
+        <p style="margin: 10px 0 20px; font-size: 17px; color: #5e5e5e">Vérifiez l'orthographe, essayez un mot plus simple ou une de ces idées. Le curseur est de nouveau dans le champ de recherche.</p>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><span style="font-size: 15px; color: #5e5e5e; margin-right: 4px">Essayer :</span><a href="02-grille.html" class="btn-o" style="display: inline-flex; align-items: center; height: 40px; padding: 0 14px; border: 1px solid #8a8a8a; text-decoration: none; font-size: 15px">portrait</a><a href="02-grille.html" class="btn-o" style="display: inline-flex; align-items: center; height: 40px; padding: 0 14px; border: 1px solid #8a8a8a; text-decoration: none; font-size: 15px">architecture</a><a href="02-grille.html" class="btn-o" style="display: inline-flex; align-items: center; height: 40px; padding: 0 14px; border: 1px solid #8a8a8a; text-decoration: none; font-size: 15px">brume</a><a href="02-grille.html" class="btn-o" style="display: inline-flex; align-items: center; height: 40px; padding: 0 14px; border: 1px solid #8a8a8a; text-decoration: none; font-size: 15px">noir et blanc</a></div>
+        <p style="margin: 18px 0 0; font-size: 15px; color: #5e5e5e">Des filtres sont actifs (3). <button type="button" style="padding: 0; border: 0; background: none; color: #111111; cursor: pointer; font-size: 15px; text-decoration: underline; text-underline-offset: 4px">Retirer tous les filtres</button></p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="État erreur de clé" style="border-top: 1px solid #e4e4e4; padding-top: 40px">
+      <p style="margin: 0 0 14px; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: #c8321f">État 3 · erreur : clé expirée ou invalide</p>
+      <div style="position: relative; display: flex; align-items: center; min-height: 420px; padding: 48px; box-sizing: border-box; overflow: hidden; background: #17110e">
+        <img src="images/negatifs-bande.jpg" alt="" aria-hidden="true" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%">
+        <div role="alert" style="position: relative; width: 100%; max-width: 600px; padding: 32px 36px; box-sizing: border-box; background: #ffffff; box-shadow: 0 24px 48px rgba(0,0,0,0.28)">
+        <h2 style="margin: 0; display: flex; align-items: center; gap: 14px; font-size: 28px; font-weight: 400"><span aria-hidden="true" style="flex: none; width: 9px; height: 9px; border-radius: 50%; background: #c8321f"></span>La clé Flickr a expiré.</h2>
+        <p style="margin: 10px 0 6px; font-size: 17px; color: #5e5e5e">Les clés de l'API Explorer ne durent que quelques heures. En prendre une nouvelle demande une minute.</p>
+        <p style="margin: 0 0 20px; font-size: 13px; color: #5e5e5e">Réponse de Flickr : Invalid API Key (Key has expired), code 100</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px">
+          <details open style="flex: 1 1 100%">
+            <summary style="display: inline-flex; align-items: center; height: 48px; padding: 0 22px; background: #111111; color: #ffffff; cursor: pointer; list-style: none">Comment obtenir une clé ▾</summary>
+            <ol style="margin: 16px 0 4px; padding-left: 22px; font-size: 15px; line-height: 1.6; color: #111111">
+              <li>Ouvrez l'<a href="#">API Explorer de Flickr pour flickr.photos.search</a> (aucun compte nécessaire).</li>
+              <li>Cochez « Send » sur la ligne <code>text</code> et tapez un mot, par exemple « arbre ».</li>
+              <li>Choisissez « Do not sign call? », puis cliquez sur « Call Method… ».</li>
+              <li>Sous la réponse, copiez la valeur après <code>api_key=</code> dans la ligne « URL ».</li>
+              <li>Collez-la dans <code>public/config.json</code>, puis rechargez la page.</li>
+            </ol>
+          </details>
+          <button type="button" class="btn-o" style="height: 48px; padding: 0 22px; border: 2px solid #111111; background: #ffffff; color: #111111; cursor: pointer">Recharger la page</button>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="État erreur réseau" style="border-top: 1px solid #e4e4e4; padding-top: 40px">
+      <p style="margin: 0 0 14px; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: #c8321f">État 4 · erreur : pas de connexion</p>
+      <div style="position: relative; display: flex; align-items: center; min-height: 420px; padding: 48px; box-sizing: border-box; overflow: hidden; background: #17110e">
+        <img src="images/negatifs-bande.jpg" alt="" aria-hidden="true" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 75%">
+        <div role="alert" style="position: relative; width: 100%; max-width: 600px; padding: 32px 36px; box-sizing: border-box; background: #ffffff; box-shadow: 0 24px 48px rgba(0,0,0,0.28)">
+        <h2 style="margin: 0; display: flex; align-items: center; gap: 14px; font-size: 28px; font-weight: 400"><span aria-hidden="true" style="flex: none; width: 9px; height: 9px; border-radius: 50%; background: #c8321f"></span>Impossible de joindre Flickr.</h2>
+        <p style="margin: 10px 0 20px; font-size: 17px; color: #5e5e5e">Vérifiez votre connexion Internet, puis réessayez.</p>
+        <button type="button" style="height: 48px; padding: 0 22px; border: 2px solid #111111; background: #111111; color: #ffffff; cursor: pointer">Réessayer</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer style="border-top: 1px solid #e4e4e4">
+    <div style="max-width: 1320px; margin: 0 auto; padding: 16px 24px 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px 40px; font-size: 13px; line-height: 1.5; color: #5e5e5e">
+      <div lang="en">
+        <p style="margin: 0; color: #111111">This product uses the Flickr API but is not endorsed or certified by SmugMug, Inc.</p>
+        <p lang="fr" style="margin: 2px 0 0">© 2026 Fanette Saury pour le site. Chaque photo reste la propriété de son auteur.</p>
+      </div>
+      <nav aria-label="Informations légales" style="display: flex; flex-wrap: wrap; gap: 8px 24px">
+        <a href="07-mentions-legales.html">Mentions légales</a>
+        <a href="08-confidentialite.html">Confidentialité</a>
+        <span>Projet de démonstration non commercial</span>
+      </nav>
+    </div>
+  </footer>
+
+</div>
+
+</body>
+</html>

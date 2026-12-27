@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photorama · grille</title>
+<!-- Maquette statique exportée du canevas Photorama : à lire pour les mesures et les couleurs, pas à copier telle quelle dans Angular. -->
+<style>
+@font-face{font-family:'Schibsted Grotesk';font-weight:400 700;src:url(fonts/schibsted-grotesk-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Schibsted Grotesk';font-weight:400 700;src:url(fonts/schibsted-grotesk-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Newsreader';font-weight:400;src:url(fonts/newsreader-latin-standard-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Newsreader';font-weight:400;src:url(fonts/newsreader-latin-ext-standard-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Newsreader';font-style:italic;font-weight:400;src:url(fonts/newsreader-latin-standard-italic.woff2) format('woff2')}
+
+body{margin:0;background:#ffffff}
+a{color:#111111;text-underline-offset:5px}a:hover{text-decoration-thickness:2px}
+input,button{font:inherit}
+input::placeholder{color:#757575}
+.card{transition:border-color .15s ease}
+.card:hover{border-color:#111111}
+.card:hover .cap-t{text-decoration:underline;text-underline-offset:4px}
+.card:focus-visible,.f-btn:focus-visible{outline:2px solid #c8321f;outline-offset:3px}
+.f-btn:hover{border-color:#111111}
+.sw:focus-visible{outline:2px solid #c8321f;outline-offset:1px}
+.sw:hover span{transform:scale(1.12)}
+
+</style>
+</head>
+<body>
+
+<div style="width: 100%; min-height: 1631px; background: #ffffff; color: #111111; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 16px; line-height: 1.5; box-sizing: border-box">
+  <header style="border-bottom: 1px solid #e4e4e4">
+    <div style="max-width: 1320px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px">
+      <a href="01-accueil.html" style="display: inline-flex; align-items: center; gap: 10px; border: 2px solid #111111; padding: 6px 12px; text-decoration: none; font-weight: 600; font-size: 20px; letter-spacing: 3px">PHOTORAMA<span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: #c8321f"></span></a>
+      <form role="search" onsubmit="return false" style="flex: 1 1 380px; min-width: 0; display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 14px; border: 1px solid #111111">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#111111" stroke-width="1.8"></circle><path d="M15.5 15.5L21 21" stroke="#111111" stroke-width="1.8" stroke-linecap="square"></path></svg>
+        <label for="q" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Rechercher des photos</label>
+        <input id="q" type="search" value="portrait" placeholder="Rechercher des photos" style="flex: 1; min-width: 0; height: 44px; border: 0; background: transparent; color: #111111; font-size: 17px">
+        <button type="button" aria-label="Effacer la recherche" style="width: 36px; height: 36px; border: 0; background: none; color: #5e5e5e; cursor: pointer; font-size: 20px">✕</button>
+      </form>
+      <span style="font-size: 14px; color: #5e5e5e">Images via l'API Flickr</span>
+    </div>
+  </header>
+
+  <div style="border-bottom: 1px solid #e4e4e4">
+    <div style="max-width: 1320px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+      <div role="group" aria-label="Filtres" style="flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 6px">
+        <span style="display: inline-flex"><button type="button" class="f-btn" aria-haspopup="true" style="height: 40px; padding: 0 10px 0 12px; border: 1px solid #111111; border-right: 0; background: #ffffff; color: #111111; cursor: pointer; font-weight: 500">Taille : moyenne ▾</button><button type="button" class="f-btn" aria-label="Retirer le filtre Taille" style="width: 32px; height: 40px; padding: 0; border: 1px solid #111111; border-left: 1px solid #e4e4e4; background: #ffffff; color: #111111; cursor: pointer; font-size: 15px">×</button></span>
+        <span style="display: inline-flex"><button type="button" class="f-btn" aria-haspopup="true" style="height: 40px; padding: 0 10px 0 12px; border: 1px solid #111111; border-right: 0; background: #ffffff; color: #111111; cursor: pointer; font-weight: 500">Depuis le 01/01/2024 ▾</button><button type="button" class="f-btn" aria-label="Retirer le filtre Date" style="width: 32px; height: 40px; padding: 0; border: 1px solid #111111; border-left: 1px solid #e4e4e4; background: #ffffff; color: #111111; cursor: pointer; font-size: 15px">×</button></span>
+        <span style="display: inline-flex"><button type="button" class="f-btn" aria-haspopup="true" style="height: 40px; padding: 0 10px 0 12px; border: 1px solid #111111; border-right: 0; background: #ffffff; color: #111111; cursor: pointer; font-weight: 500">Tags : argentique ▾</button><button type="button" class="f-btn" aria-label="Retirer le filtre Tags" style="width: 32px; height: 40px; padding: 0; border: 1px solid #111111; border-left: 1px solid #e4e4e4; background: #ffffff; color: #111111; cursor: pointer; font-size: 15px">×</button></span>
+        <button type="button" class="f-btn" aria-pressed="false" style="height: 40px; padding: 0 11px; border: 1px solid #8a8a8a; background: #ffffff; color: #111111; cursor: pointer">Dans une galerie Flickr</button>
+        <button type="button" class="f-btn" aria-haspopup="true" style="height: 40px; padding: 0 11px; border: 1px solid #8a8a8a; background: #ffffff; color: #111111; cursor: pointer">Contenu sûr ▾</button>
+        <button type="button" class="f-btn" aria-haspopup="true" style="height: 40px; padding: 0 11px; border: 1px solid #8a8a8a; background: #ffffff; color: #111111; cursor: pointer">Toute licence ▾</button>
+        <button type="button" style="height: 40px; padding: 0 6px; border: 0; background: none; color: #111111; cursor: pointer; text-decoration: underline; text-underline-offset: 4px">Réinitialiser (3)</button>
+      </div>
+      <div style="display: flex; align-items: center; gap: 16px">
+        <button type="button" class="f-btn" aria-haspopup="true" style="height: 40px; padding: 0 14px; border: 1px solid #8a8a8a; background: #ffffff; color: #111111; cursor: pointer">Trier : pertinence ▾</button>
+        <div role="group" aria-label="Affichage" style="display: flex">
+          <a href="#" aria-current="page" style="display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border: 2px solid #111111; background: #ffffff; color: #111111; font-weight: 600; text-decoration: none; box-shadow: inset 0 -3px 0 #c8321f">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="6" height="6" fill="currentColor"></rect><rect x="9" y="1" width="6" height="6" fill="currentColor"></rect><rect x="1" y="9" width="6" height="6" fill="currentColor"></rect><rect x="9" y="9" width="6" height="6" fill="currentColor"></rect></svg>Grille</a>
+          <a href="03-pellicule.html" style="display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border: 1px solid #111111; border-left: 0; color: #111111; text-decoration: none">
+            <svg width="18" height="16" viewBox="0 0 18 16" aria-hidden="true"><rect x="0.5" y="0.5" width="17" height="15" fill="none" stroke="currentColor"></rect><rect x="2" y="2" width="2" height="2" fill="currentColor"></rect><rect x="6" y="2" width="2" height="2" fill="currentColor"></rect><rect x="10" y="2" width="2" height="2" fill="currentColor"></rect><rect x="14" y="2" width="2" height="2" fill="currentColor"></rect><rect x="2" y="12" width="2" height="2" fill="currentColor"></rect><rect x="6" y="12" width="2" height="2" fill="currentColor"></rect><rect x="10" y="12" width="2" height="2" fill="currentColor"></rect><rect x="14" y="12" width="2" height="2" fill="currentColor"></rect></svg>Pellicule</a>
+        </div>
+      </div>
+      <div style="flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; padding-top: 4px">
+        <button type="button" class="f-btn" aria-haspopup="true" style="height: 36px; padding: 0 12px; border: 1px solid #8a8a8a; background: #ffffff; color: #111111; cursor: pointer">Couleur ▾</button>
+        <div role="group" aria-label="Style" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+          <span style="font-size: 14px; color: #5e5e5e; margin-right: 4px">Style</span>
+          <button type="button" class="f-btn" aria-pressed="false" style="height: 36px; padding: 0 12px; border: 1px solid #8a8a8a; background: #ffffff; color: #111111; cursor: pointer">Noir et blanc</button>
+          <button type="button" class="f-btn" aria-pressed="false" style="height: 36px; padding: 0 12px; border: 1px solid #8a8a8a; background: #ffffff; color: #111111; cursor: pointer">Faible profondeur de champ</button>
+          <button type="button" class="f-btn" aria-pressed="false" style="height: 36px; padding: 0 12px; border: 1px solid #8a8a8a; background: #ffffff; color: #111111; cursor: pointer">Minimaliste</button>
+          <button type="button" class="f-btn" aria-pressed="false" style="height: 36px; padding: 0 12px; border: 1px solid #8a8a8a; background: #ffffff; color: #111111; cursor: pointer">Motifs</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main style="max-width: 1320px; margin: 0 auto; padding: 32px 24px 56px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 20px">
+      <h1 style="margin: 0; font-size: 28px; font-weight: 400; letter-spacing: -0.3px">Recherche « portrait »</h1>
+      <span style="font-size: 15px; color: #5e5e5e">Page 1</span>
+    </div>
+
+    <ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px">
+      
+        <li>
+          <a href="04-detail.html" class="card" style="position: relative; display: flex; flex-direction: column; height: 100%; box-sizing: border-box; border: 1px solid #e4e4e4; color: #111111; text-decoration: none">
+            <span style="display: flex; align-items: center; justify-content: center; height: 196px; padding: 12px; background: #f7f7f5">
+              <span style="display: block; width: 129px; height: 172px; background: radial-gradient(circle at 50% 38%, #e9c3a2 0 16%, rgba(0,0,0,0) 17%), linear-gradient(170deg, #31435e, #95aac2)"></span>
+            </span>
+            <span style="display: flex; flex-direction: column; gap: 1px; padding: 12px 14px 14px">
+              <span class="cap-t" style="font-size: 16px; line-height: 1.3; font-weight: 500"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Ouvrir : </span>Jazzman</span>
+              <span style="font-size: 14px; color: #5e5e5e">par lucie.r</span>
+              <span style="margin-top: 10px; font-size: 13px; color: #5e5e5e">20 déc. 2026</span>
+              <span style="font-size: 13px; color: #5e5e5e">© Tous droits réservés</span>
+            </span>
+          </a>
+        </li>
+      
+        <li>
+          <a href="04-detail.html" class="card" style="position: relative; display: flex; flex-direction: column; height: 100%; box-sizing: border-box; border: 1px solid #e4e4e4; color: #111111; text-decoration: none">
+            <span style="display: flex; align-items: center; justify-content: center; height: 196px; padding: 12px; background: #f7f7f5">
+              <span style="display: block; width: 200px; height: 133px; background: radial-gradient(ellipse 32% 40% at 52% 58%, #2b211d 0 98%, rgba(0,0,0,0) 100%), linear-gradient(160deg, #e9c487, #c97c52)"></span>
+            </span>
+            <span style="display: flex; flex-direction: column; gap: 1px; padding: 12px 14px 14px">
+              <span class="cap-t" style="font-size: 16px; line-height: 1.3; font-weight: 500"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Ouvrir : </span>À la fenêtre</span>
+              <span style="font-size: 14px; color: #5e5e5e">par m.okafor</span>
+              <span style="margin-top: 10px; font-size: 13px; color: #5e5e5e">19 déc. 2026</span>
+              <span style="font-size: 13px; color: #5e5e5e">CC BY</span>
+            </span>
+          </a>
+        </li>
+      
+        <li>
+          <a href="04-detail.html" class="card" style="position: relative; display: flex; flex-direction: column; height: 100%; box-sizing: border-box; border: 1px solid #e4e4e4; color: #111111; text-decoration: none">
+            <span style="display: flex; align-items: center; justify-content: center; height: 196px; padding: 12px; background: #f7f7f5">
+              <span style="display: block; width: 172px; height: 172px; background: linear-gradient(180deg, rgba(0,0,0,0) 62%, #1c1917 62%), linear-gradient(200deg, #e2dbd3, #8a8079)"></span>
+            </span>
+            <span style="display: flex; flex-direction: column; gap: 1px; padding: 12px 14px 14px">
+              <span class="cap-t" style="font-size: 16px; line-height: 1.3; font-weight: 500"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Ouvrir : </span>Le guitariste</span>
+              <span style="font-size: 14px; color: #5e5e5e">par atelier_grain</span>
+              <span style="margin-top: 10px; font-size: 13px; color: #5e5e5e">18 déc. 2026</span>
+              <span style="font-size: 13px; color: #5e5e5e">CC BY-NC</span>
+            </span>
+          </a>
+        </li>
+      
+        <li>
+          <a href="04-detail.html" class="card" style="position: relative; display: flex; flex-direction: column; height: 100%; box-sizing: border-box; border: 1px solid #e4e4e4; color: #111111; text-decoration: none">
+            <span style="display: flex; align-items: center; justify-content: center; height: 196px; padding: 12px; background: #f7f7f5">
+              <span style="display: block; width: 200px; height: 150px; background: radial-gradient(circle at 34% 66%, #fff1dc 0 10%, rgba(0,0,0,0) 11%), linear-gradient(140deg, #141a2b, #4a5f86)"></span>
+            </span>
+            <span style="display: flex; flex-direction: column; gap: 1px; padding: 12px 14px 14px">
+              <span class="cap-t" style="font-size: 16px; line-height: 1.3; font-weight: 500"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Ouvrir : </span>Coulisses</span>
+              <span style="font-size: 14px; color: #5e5e5e">par p.vasseur</span>
+              <span style="margin-top: 10px; font-size: 13px; color: #5e5e5e">17 déc. 2026</span>
+              <span style="font-size: 13px; color: #5e5e5e">© Tous droits réservés</span>
+            </span>
+          </a>
+        </li>
+      
+        <li>
+          <a href="04-detail.html" class="card" style="position: relative; display: flex; flex-direction: column; height: 100%; box-sizing: border-box; border: 1px solid #e4e4e4; color: #111111; text-decoration: none">
+            <span style="display: flex; align-items: center; justify-content: center; height: 196px; padding: 12px; background: #f7f7f5">
+              <span style="display: block; width: 115px; height: 172px; background: radial-gradient(ellipse 26% 38% at 50% 60%, #4a2a22 0 98%, rgba(0,0,0,0) 100%), linear-gradient(180deg, #e6a891, #f6dccd)"></span>
+            </span>
+            <span style="display: flex; flex-direction: column; gap: 1px; padding: 12px 14px 14px">
+              <span class="cap-t" style="font-size: 16px; line-height: 1.3; font-weight: 500"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Ouvrir : </span>Quai de Saône</span>
+              <span style="font-size: 14px; color: #5e5e5e">par n.benali</span>
+              <span style="margin-top: 10px; font-size: 13px; color: #5e5e5e">16 déc. 2026</span>
+              <span style="font-size: 13px; color: #5e5e5e">CC BY-SA</span>
+            </span>
+          </a>
+        </li>
+      
+        <li>
+          <a href="04-detail.html" class="card" style="position: relative; display: flex; flex-direction: column; height: 100%; box-sizing: border-box; border: 1px solid #e4e4e4; color: #111111; text-decoration: none">
+            <span style="display: flex; align-items: center; justify-content: center; height: 196px; padding: 12px; background: #f7f7f5">
+              <span style="display: block; width: 200px; height: 133px; background: linear-gradient(120deg, #2f5f5c 0 40%, #efe2c8 40% 41.5%, #b8532f 41.5%)"></span>
+            </span>
+            <span style="display: flex; flex-direction: column; gap: 1px; padding: 12px 14px 14px">
+              <span class="cap-t" style="font-size: 16px; line-height: 1.3; font-weight: 500"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Ouvrir : </span>Contre-jour</span>
+              <span style="font-size: 14px; color: #5e5e5e">par lucie.r</span>
+              <span style="margin-top: 10px; font-size: 13px; color: #5e5e5e">15 déc. 2026</span>
+              <span style="font-size: 13px; color: #5e5e5e">© Tous droits réservés</span>
+            </span>
+          </a>
+        </li>
+      
+        <li>
+          <a href="04-detail.html" class="card" style="position: relative; display: flex; flex-direction: column; height: 100%; box-sizing: border-box; border: 1px solid #e4e4e4; color: #111111; text-decoration: none">
+            <span style="display: flex; align-items: center; justify-content: center; height: 196px; padding: 12px; background: #f7f7f5">
+              <span style="display: block; width: 172px; height: 172px; background: radial-gradient(circle at 50% 38%, #e9c3a2 0 16%, rgba(0,0,0,0) 17%), linear-gradient(170deg, #31435e, #95aac2)"></span>
+            </span>
+            <span style="display: flex; flex-direction: column; gap: 1px; padding: 12px 14px 14px">
+              <span class="cap-t" style="font-size: 16px; line-height: 1.3; font-weight: 500"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Ouvrir : </span>Dans l’ombre</span>
+              <span style="font-size: 14px; color: #5e5e5e">par m.okafor</span>
+              <span style="margin-top: 10px; font-size: 13px; color: #5e5e5e">14 déc. 2026</span>
+              <span style="font-size: 13px; color: #5e5e5e">CC BY</span>
+            </span>
+          </a>
+        </li>
+      
+        <li>
+          <a href="04-detail.html" class="card" style="position: relative; display: flex; flex-direction: column; height: 100%; box-sizing: border-box; border: 1px solid #e4e4e4; color: #111111; text-decoration: none">
+            <span style="display: flex; align-items: center; justify-content: center; height: 196px; padding: 12px; background: #f7f7f5">
+              <span style="display: block; width: 129px; height: 172px; background: radial-gradient(ellipse 32% 40% at 52% 58%, #2b211d 0 98%, rgba(0,0,0,0) 100%), linear-gradient(160deg, #e9c487, #c97c52)"></span>
+            </span>
+            <span style="display: flex; flex-direction: column; gap: 1px; padding: 12px 14px 14px">
+              <span class="cap-t" style="font-size: 16px; line-height: 1.3; font-weight: 500"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Ouvrir : </span>Trio</span>
+              <span style="font-size: 14px; color: #5e5e5e">par atelier_grain</span>
+              <span style="margin-top: 10px; font-size: 13px; color: #5e5e5e">13 déc. 2026</span>
+              <span style="font-size: 13px; color: #5e5e5e">CC BY-NC</span>
+            </span>
+          </a>
+        </li>
+      
+        <li>
+          <a href="04-detail.html" class="card" style="position: relative; display: flex; flex-direction: column; height: 100%; box-sizing: border-box; border: 1px solid #e4e4e4; color: #111111; text-decoration: none">
+            <span style="display: flex; align-items: center; justify-content: center; height: 196px; padding: 12px; background: #f7f7f5">
+              <span style="display: block; width: 200px; height: 133px; background: linear-gradient(180deg, rgba(0,0,0,0) 62%, #1c1917 62%), linear-gradient(200deg, #e2dbd3, #8a8079)"></span>
+            </span>
+            <span style="display: flex; flex-direction: column; gap: 1px; padding: 12px 14px 14px">
+              <span class="cap-t" style="font-size: 16px; line-height: 1.3; font-weight: 500"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Ouvrir : </span>Mains</span>
+              <span style="font-size: 14px; color: #5e5e5e">par p.vasseur</span>
+              <span style="margin-top: 10px; font-size: 13px; color: #5e5e5e">12 déc. 2026</span>
+              <span style="font-size: 13px; color: #5e5e5e">© Tous droits réservés</span>
+            </span>
+          </a>
+        </li>
+      
+        <li>
+          <a href="04-detail.html" class="card" style="position: relative; display: flex; flex-direction: column; height: 100%; box-sizing: border-box; border: 1px solid #e4e4e4; color: #111111; text-decoration: none">
+            <span style="display: flex; align-items: center; justify-content: center; height: 196px; padding: 12px; background: #f7f7f5">
+              <span style="display: block; width: 200px; height: 150px; background: radial-gradient(circle at 34% 66%, #fff1dc 0 10%, rgba(0,0,0,0) 11%), linear-gradient(140deg, #141a2b, #4a5f86)"></span>
+            </span>
+            <span style="display: flex; flex-direction: column; gap: 1px; padding: 12px 14px 14px">
+              <span class="cap-t" style="font-size: 16px; line-height: 1.3; font-weight: 500"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Ouvrir : </span>Sourire</span>
+              <span style="font-size: 14px; color: #5e5e5e">par n.benali</span>
+              <span style="margin-top: 10px; font-size: 13px; color: #5e5e5e">11 déc. 2026</span>
+              <span style="font-size: 13px; color: #5e5e5e">CC BY-SA</span>
+            </span>
+          </a>
+        </li>
+      
+        <li>
+          <a href="04-detail.html" class="card" style="position: relative; display: flex; flex-direction: column; height: 100%; box-sizing: border-box; border: 1px solid #e4e4e4; color: #111111; text-decoration: none">
+            <span style="display: flex; align-items: center; justify-content: center; height: 196px; padding: 12px; background: #f7f7f5">
+              <span style="display: block; width: 115px; height: 172px; background: radial-gradient(ellipse 26% 38% at 50% 60%, #4a2a22 0 98%, rgba(0,0,0,0) 100%), linear-gradient(180deg, #e6a891, #f6dccd)"></span>
+            </span>
+            <span style="display: flex; flex-direction: column; gap: 1px; padding: 12px 14px 14px">
+              <span class="cap-t" style="font-size: 16px; line-height: 1.3; font-weight: 500"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Ouvrir : </span>Profil</span>
+              <span style="font-size: 14px; color: #5e5e5e">par lucie.r</span>
+              <span style="margin-top: 10px; font-size: 13px; color: #5e5e5e">10 déc. 2026</span>
+              <span style="font-size: 13px; color: #5e5e5e">© Tous droits réservés</span>
+            </span>
+          </a>
+        </li>
+      
+        <li>
+          <a href="04-detail.html" class="card" style="position: relative; display: flex; flex-direction: column; height: 100%; box-sizing: border-box; border: 1px solid #e4e4e4; color: #111111; text-decoration: none">
+            <span style="display: flex; align-items: center; justify-content: center; height: 196px; padding: 12px; background: #f7f7f5">
+              <span style="display: block; width: 172px; height: 172px; background: linear-gradient(120deg, #2f5f5c 0 40%, #efe2c8 40% 41.5%, #b8532f 41.5%)"></span>
+            </span>
+            <span style="display: flex; flex-direction: column; gap: 1px; padding: 12px 14px 14px">
+              <span class="cap-t" style="font-size: 16px; line-height: 1.3; font-weight: 500"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Ouvrir : </span>Studio 3</span>
+              <span style="font-size: 14px; color: #5e5e5e">par m.okafor</span>
+              <span style="margin-top: 10px; font-size: 13px; color: #5e5e5e">9 déc. 2026</span>
+              <span style="font-size: 13px; color: #5e5e5e">CC BY</span>
+            </span>
+          </a>
+        </li>
+      
+        <li>
+          <a href="04-detail.html" class="card" style="position: relative; display: flex; flex-direction: column; height: 100%; box-sizing: border-box; border: 1px solid #e4e4e4; color: #111111; text-decoration: none">
+            <span style="display: flex; align-items: center; justify-content: center; height: 196px; padding: 12px; background: #f7f7f5">
+              <span style="display: block; width: 200px; height: 133px; background: radial-gradient(circle at 50% 38%, #e9c3a2 0 16%, rgba(0,0,0,0) 17%), linear-gradient(170deg, #31435e, #95aac2)"></span>
+            </span>
+            <span style="display: flex; flex-direction: column; gap: 1px; padding: 12px 14px 14px">
+              <span class="cap-t" style="font-size: 16px; line-height: 1.3; font-weight: 500"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Ouvrir : </span>Reflet</span>
+              <span style="font-size: 14px; color: #5e5e5e">par atelier_grain</span>
+              <span style="margin-top: 10px; font-size: 13px; color: #5e5e5e">8 déc. 2026</span>
+              <span style="font-size: 13px; color: #5e5e5e">CC BY-NC</span>
+            </span>
+          </a>
+        </li>
+      
+        <li>
+          <a href="04-detail.html" class="card" style="position: relative; display: flex; flex-direction: column; height: 100%; box-sizing: border-box; border: 1px solid #e4e4e4; color: #111111; text-decoration: none">
+            <span style="display: flex; align-items: center; justify-content: center; height: 196px; padding: 12px; background: #f7f7f5">
+              <span style="display: block; width: 129px; height: 172px; background: radial-gradient(ellipse 32% 40% at 52% 58%, #2b211d 0 98%, rgba(0,0,0,0) 100%), linear-gradient(160deg, #e9c487, #c97c52)"></span>
+            </span>
+            <span style="display: flex; flex-direction: column; gap: 1px; padding: 12px 14px 14px">
+              <span class="cap-t" style="font-size: 16px; line-height: 1.3; font-weight: 500"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Ouvrir : </span>Dimanche</span>
+              <span style="font-size: 14px; color: #5e5e5e">par p.vasseur</span>
+              <span style="margin-top: 10px; font-size: 13px; color: #5e5e5e">7 déc. 2026</span>
+              <span style="font-size: 13px; color: #5e5e5e">© Tous droits réservés</span>
+            </span>
+          </a>
+        </li>
+      
+        <li>
+          <a href="04-detail.html" class="card" style="position: relative; display: flex; flex-direction: column; height: 100%; box-sizing: border-box; border: 1px solid #e4e4e4; color: #111111; text-decoration: none">
+            <span style="display: flex; align-items: center; justify-content: center; height: 196px; padding: 12px; background: #f7f7f5">
+              <span style="display: block; width: 200px; height: 150px; background: linear-gradient(180deg, rgba(0,0,0,0) 62%, #1c1917 62%), linear-gradient(200deg, #e2dbd3, #8a8079)"></span>
+            </span>
+            <span style="display: flex; flex-direction: column; gap: 1px; padding: 12px 14px 14px">
+              <span class="cap-t" style="font-size: 16px; line-height: 1.3; font-weight: 500"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Ouvrir : </span>La lectrice</span>
+              <span style="font-size: 14px; color: #5e5e5e">par n.benali</span>
+              <span style="margin-top: 10px; font-size: 13px; color: #5e5e5e">6 déc. 2026</span>
+              <span style="font-size: 13px; color: #5e5e5e">CC BY-SA</span>
+            </span>
+          </a>
+        </li>
+      
+    </ol>
+
+    <nav aria-label="Pellicules" style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px; padding-top: 40px">
+      <button type="button" disabled style="height: 48px; padding: 0 22px; border: 2px solid #c9c9c9; background: #fff; color: #8a8a8a">← Page précédente</button>
+      <span style="font-size: 15px; color: #5e5e5e">Page 1</span>
+      <button type="button" style="height: 48px; padding: 0 22px; border: 2px solid #111111; background: #fff; color: #111111; cursor: pointer">Page suivante →</button>
+    </nav>
+  </main>
+  <footer style="border-top: 1px solid #e4e4e4">
+    <div style="max-width: 1320px; margin: 0 auto; padding: 16px 24px 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px 40px; font-size: 13px; line-height: 1.5; color: #5e5e5e">
+      <div lang="en">
+        <p style="margin: 0; color: #111111">This product uses the Flickr API but is not endorsed or certified by SmugMug, Inc.</p>
+        <p lang="fr" style="margin: 2px 0 0">© 2026 Fanette Saury pour le site. Chaque photo reste la propriété de son auteur.</p>
+      </div>
+      <nav aria-label="Informations légales" style="display: flex; flex-wrap: wrap; gap: 8px 24px">
+        <a href="07-mentions-legales.html">Mentions légales</a>
+        <a href="08-confidentialite.html">Confidentialité</a>
+        <span>Projet de démonstration non commercial</span>
+      </nav>
+    </div>
+  </footer>
+</div>
+
+</body>
+</html>

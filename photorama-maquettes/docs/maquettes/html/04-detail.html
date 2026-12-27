@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photorama · détail (fond noir) d'une vue</title>
+<!-- Maquette statique exportée du canevas Photorama : à lire pour les mesures et les couleurs, pas à copier telle quelle dans Angular. -->
+<style>
+@font-face{font-family:'Schibsted Grotesk';font-weight:400 700;src:url(fonts/schibsted-grotesk-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Schibsted Grotesk';font-weight:400 700;src:url(fonts/schibsted-grotesk-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Newsreader';font-weight:400;src:url(fonts/newsreader-latin-standard-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Newsreader';font-weight:400;src:url(fonts/newsreader-latin-ext-standard-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Newsreader';font-style:italic;font-weight:400;src:url(fonts/newsreader-latin-standard-italic.woff2) format('woff2')}
+
+body{margin:0;background:#1c1917}
+a{color:#f2f2f0;text-underline-offset:5px}a:hover{text-decoration-thickness:2px}
+button{font:inherit}
+.rail{scroll-snap-type:x proximity;scroll-behavior:smooth;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.slide{scroll-snap-align:start}
+.mini:focus-visible{outline:2px solid #c8321f;outline-offset:4px}
+.rail{cursor:grab;user-select:none;-webkit-user-select:none}
+.rail.dragging{cursor:grabbing;scroll-snap-type:none!important;scroll-behavior:auto!important}
+.rail.dragging *{cursor:grabbing}
+.nav-photo:hover{background:#f2f2f0!important;color:#000000!important}
+.nav-photo:focus-visible{outline:2px solid #c8321f;outline-offset:3px}
+
+</style>
+</head>
+<body>
+
+<div role="dialog" aria-modal="true" aria-labelledby="t" style="width: 100%; min-height: 2072px; background: transparent; color: #f2f2f0; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 16px; line-height: 1.5; box-sizing: border-box">
+  <div style="position: sticky; top: 0; z-index: 5; background: #000000">
+    <div style="max-width: 1320px; margin: 0 auto; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px">
+      <span aria-live="polite" style="font-size: 15px; color: #a3a3a3">« portrait » · page 1 · photo 3 sur 30</span>
+      <button type="button" style="height: 44px; padding: 0 18px; border: 2px solid #f2f2f0; background: #000000; color: #f2f2f0; cursor: pointer">Fermer ✕</button>
+    </div>
+  </div>
+
+  <div style="position: relative; background: #000000; padding: 48px 104px; display: flex; justify-content: center">
+    <button type="button" class="nav-photo" aria-label="Photo précédente des résultats" style="position: absolute; left: 24px; top: 50%; translate: 0 -50%; width: 56px; height: 56px; border: 2px solid #f2f2f0; background: #000000; color: #f2f2f0; font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button>
+    <button type="button" class="nav-photo" aria-label="Photo suivante des résultats" style="position: absolute; right: 24px; top: 50%; translate: 0 -50%; width: 56px; height: 56px; border: 2px solid #f2f2f0; background: #000000; color: #f2f2f0; font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button>
+    
+    <div role="img" aria-label="Le guitariste, par atelier_grain" style="width: 900px; max-width: 100%; aspect-ratio: 3 / 2; background: linear-gradient(180deg, rgba(0,0,0,0) 62%, #1c1917 62%), radial-gradient(ellipse 16% 30% at 46% 44%, #1c1917 0 98%, rgba(0,0,0,0) 100%), linear-gradient(200deg, #e2dbd3, #8a8079)"></div>
+  </div>
+
+  <div style="max-width: 1320px; margin: 0 auto; padding: 0 24px">
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; padding: 44px 0 48px">
+      <span style="flex: 1 1 200px"></span>
+      <div style="flex: 999 1 720px; min-width: 0">
+        <p style="margin: 0; font-size: 15px; color: #a3a3a3">Lyon, France · 45,7640° N, 4,8357° E <span style="color: #6e6e6e">·</span> <a href="#" style="color: #a3a3a3">Ouvrir la carte</a> <span style="font-size: 12px; letter-spacing: 1px">(BONUS)</span></p>
+        <h1 id="t" style="margin: 4px 0 0; font-size: 44px; font-weight: 400; line-height: 1.15; letter-spacing: -0.5px"><a href="#" style="text-decoration: none">atelier_grain</a><br>Le guitariste</h1>
+        <p style="margin: 10px 0 0; font-size: 20px">Mis en ligne le 18 déc. 2026</p>
+        <p style="margin: 6px 0 0; font-size: 16px; color: #a3a3a3">Licence : <a href="#" style="color: #f2f2f0">CC BY-NC 2.0</a> (réutilisation permise, pas d'usage commercial, en citant l'auteur)</p>
+        <p style="margin: 28px 0 0; max-width: 640px; font-family: Newsreader, Georgia, serif; font-size: 20px; line-height: 1.55">Fin de set, la salle se vide. Le guitariste reste un moment dans la lumière de la scène avant qu'elle ne s'éteigne.</p>
+        <p style="margin: 6px 0 0; font-size: 13px; color: #a3a3a3">Description écrite par l'auteur sur Flickr.</p>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; padding: 28px 0; border-top: 1px solid #000000">
+      <h2 style="flex: 1 1 200px; margin: 0; font-size: 17px; font-weight: 400">Au dos du tirage</h2>
+      <dl style="flex: 999 1 720px; min-width: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px 24px">
+        <div><dt style="font-size: 13px; color: #a3a3a3">Appareil</dt><dd style="margin: 0; font-size: 18px">[APPAREIL]</dd></div>
+        <div><dt style="font-size: 13px; color: #a3a3a3">Ouverture</dt><dd style="margin: 0; font-size: 18px">[f/…]</dd></div>
+        <div><dt style="font-size: 13px; color: #a3a3a3">Vitesse</dt><dd style="margin: 0; font-size: 18px">[1/… s]</dd></div>
+        <div><dt style="font-size: 13px; color: #a3a3a3">Sensibilité</dt><dd style="margin: 0; font-size: 18px">[ISO]</dd></div>
+      </dl>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; padding: 28px 0; border-top: 1px solid #000000">
+      <h2 style="flex: 1 1 200px; margin: 0; font-size: 17px; font-weight: 400">Tags</h2>
+      <div style="flex: 999 1 720px; min-width: 0; display: flex; flex-wrap: wrap; gap: 10px">
+        <button type="button" style="height: 40px; padding: 0 16px; border: 1px solid #6e6e6e; background: #000000; color: #f2f2f0; cursor: pointer">concert</button>
+        <button type="button" style="height: 40px; padding: 0 16px; border: 1px solid #6e6e6e; background: #000000; color: #f2f2f0; cursor: pointer">guitare</button>
+        <button type="button" style="height: 40px; padding: 0 16px; border: 1px solid #6e6e6e; background: #000000; color: #f2f2f0; cursor: pointer">argentique</button>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; padding: 28px 0; border-top: 1px solid #000000">
+      <h2 style="flex: 1 1 200px; margin: 0; font-size: 17px; font-weight: 400">Commentaires</h2>
+      <div style="flex: 999 1 720px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+        
+          <div>
+            <p style="margin: 0; font-family: Newsreader, Georgia, serif; font-size: 20px; line-height: 1.45">Cette lumière de fin de concert.</p>
+            <p style="margin: 4px 0 0; font-size: 14px; color: #a3a3a3">lucie.r, 19 déc. 2026</p>
+          </div>
+        
+          <div>
+            <p style="margin: 0; font-family: Newsreader, Georgia, serif; font-size: 20px; line-height: 1.45">On entend presque la dernière note.</p>
+            <p style="margin: 4px 0 0; font-size: 14px; color: #a3a3a3">m.okafor, 19 déc. 2026</p>
+          </div>
+        
+          <div>
+            <p style="margin: 0; font-family: Newsreader, Georgia, serif; font-size: 20px; line-height: 1.45">Quelle pellicule ?</p>
+            <p style="margin: 4px 0 0; font-size: 14px; color: #a3a3a3">p.vasseur, 20 déc. 2026</p>
+          </div>
+        
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; padding: 28px 0 44px; border-top: 1px solid #000000">
+      <div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 14px">
+        <h2 style="margin: 0; font-size: 17px; font-weight: 400">Autres vues de l'auteur</h2>
+        <div style="display: flex; gap: 8px">
+          <button type="button" aria-label="Vues précédentes" disabled style="width: 48px; height: 48px; border: 2px solid #000000; background: #000000; color: #6e6e6e; font-size: 20px">‹</button>
+          <button type="button" aria-label="Vues suivantes" style="width: 48px; height: 48px; border: 2px solid #6e6e6e; background: #000000; color: #f2f2f0; cursor: pointer; font-size: 20px">›</button>
+        </div>
+      </div>
+      <nav aria-label="Autres vues de l'auteur" style="flex: 999 1 720px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+        <div class="rail" style="overflow-x: auto">
+          <div style="width: max-content">
+            <div style="background: #000000">
+              <svg aria-hidden="true" width="100%" height="32" style="display: block"><defs><pattern id="pfm" width="28" height="32" patternUnits="userSpaceOnUse"><rect x="6.0" y="10" width="16" height="11" rx="2.3" fill="#1c1917"></rect></pattern></defs><rect width="100%" height="32" fill="url(#pfm)"></rect></svg>
+              <div style="display: flex; align-items: center; height: 140px">
+                
+                  <button type="button" class="mini slide" aria-label="Ouvrir la vue : Répétition" style="flex: none; width: 224px; height: 140px; padding: 0; border: 0; border-right: 2px solid #000000; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center">
+                    <span style="display: block; width: 210px; height: 140px; background: radial-gradient(circle at 50% 38%, #e9c3a2 0 16%, rgba(0,0,0,0) 17%), linear-gradient(170deg, #31435e, #95aac2)"></span>
+                  </button>
+                
+                  <button type="button" class="mini slide" aria-label="Ouvrir la vue : Loges" style="flex: none; width: 112px; height: 140px; padding: 0; border: 0; border-right: 2px solid #000000; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center">
+                    <span style="display: block; width: 93px; height: 140px; background: radial-gradient(ellipse 32% 40% at 52% 58%, #2b211d 0 98%, rgba(0,0,0,0) 100%), linear-gradient(160deg, #e9c487, #c97c52)"></span>
+                  </button>
+                
+                  <button type="button" class="mini slide" aria-label="Ouvrir la vue : Ampli" style="flex: none; width: 168px; height: 140px; padding: 0; border: 0; border-right: 2px solid #000000; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center">
+                    <span style="display: block; width: 140px; height: 140px; background: radial-gradient(circle at 34% 66%, #fff1dc 0 10%, rgba(0,0,0,0) 11%), linear-gradient(140deg, #141a2b, #4a5f86)"></span>
+                  </button>
+                
+                  <button type="button" class="mini slide" aria-label="Ouvrir la vue : Public" style="flex: none; width: 224px; height: 140px; padding: 0; border: 0; border-right: 2px solid #000000; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center">
+                    <span style="display: block; width: 187px; height: 140px; background: radial-gradient(ellipse 26% 38% at 50% 60%, #4a2a22 0 98%, rgba(0,0,0,0) 100%), linear-gradient(180deg, #e6a891, #f6dccd)"></span>
+                  </button>
+                
+                  <button type="button" class="mini slide" aria-label="Ouvrir la vue : Le batteur" style="flex: none; width: 140px; height: 140px; padding: 0; border: 0; border-right: 2px solid #000000; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center">
+                    <span style="display: block; width: 105px; height: 140px; background: linear-gradient(120deg, #2f5f5c 0 40%, #efe2c8 40% 41.5%, #b8532f 41.5%)"></span>
+                  </button>
+                
+                  <button type="button" class="mini slide" aria-label="Ouvrir la vue : Affiche" style="flex: none; width: 224px; height: 140px; padding: 0; border: 0; border-right: 2px solid #000000; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center">
+                    <span style="display: block; width: 210px; height: 140px; background: radial-gradient(circle at 50% 38%, #e9c3a2 0 16%, rgba(0,0,0,0) 17%), linear-gradient(170deg, #31435e, #95aac2)"></span>
+                  </button>
+                
+                  <button type="button" class="mini slide" aria-label="Ouvrir la vue : Rappel" style="flex: none; width: 168px; height: 140px; padding: 0; border: 0; border-right: 2px solid #000000; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center">
+                    <span style="display: block; width: 140px; height: 140px; background: radial-gradient(ellipse 32% 40% at 52% 58%, #2b211d 0 98%, rgba(0,0,0,0) 100%), linear-gradient(160deg, #e9c487, #c97c52)"></span>
+                  </button>
+                
+                  <button type="button" class="mini slide" aria-label="Ouvrir la vue : Coulisse" style="flex: none; width: 112px; height: 140px; padding: 0; border: 0; border-right: 2px solid #000000; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center">
+                    <span style="display: block; width: 93px; height: 140px; background: radial-gradient(circle at 34% 66%, #fff1dc 0 10%, rgba(0,0,0,0) 11%), linear-gradient(140deg, #141a2b, #4a5f86)"></span>
+                  </button>
+                
+                  <button type="button" class="mini slide" aria-label="Ouvrir la vue : Fin de set" style="flex: none; width: 224px; height: 140px; padding: 0; border: 0; border-right: 2px solid #000000; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center">
+                    <span style="display: block; width: 210px; height: 140px; background: radial-gradient(ellipse 26% 38% at 50% 60%, #4a2a22 0 98%, rgba(0,0,0,0) 100%), linear-gradient(180deg, #e6a891, #f6dccd)"></span>
+                  </button>
+                
+                  <button type="button" class="mini slide" aria-label="Ouvrir la vue : Le quai" style="flex: none; width: 224px; height: 140px; padding: 0; border: 0; border-right: 2px solid #000000; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center">
+                    <span style="display: block; width: 187px; height: 140px; background: linear-gradient(120deg, #2f5f5c 0 40%, #efe2c8 40% 41.5%, #b8532f 41.5%)"></span>
+                  </button>
+                
+              </div>
+              <svg aria-hidden="true" width="100%" height="32" style="display: block"><defs><pattern id="pfm" width="28" height="32" patternUnits="userSpaceOnUse"><rect x="6.0" y="10" width="16" height="11" rx="2.3" fill="#1c1917"></rect></pattern></defs><rect width="100%" height="32" fill="url(#pfm)"></rect></svg>
+            </div>
+            <div style="display: flex">
+              
+                <span style="flex: none; width: 224px; box-sizing: border-box; padding: 8px 8px 0 4px; font-size: 14px">Répétition</span>
+              
+                <span style="flex: none; width: 112px; box-sizing: border-box; padding: 8px 8px 0 4px; font-size: 14px">Loges</span>
+              
+                <span style="flex: none; width: 168px; box-sizing: border-box; padding: 8px 8px 0 4px; font-size: 14px">Ampli</span>
+              
+                <span style="flex: none; width: 224px; box-sizing: border-box; padding: 8px 8px 0 4px; font-size: 14px">Public</span>
+              
+                <span style="flex: none; width: 140px; box-sizing: border-box; padding: 8px 8px 0 4px; font-size: 14px">Le batteur</span>
+              
+                <span style="flex: none; width: 224px; box-sizing: border-box; padding: 8px 8px 0 4px; font-size: 14px">Affiche</span>
+              
+                <span style="flex: none; width: 168px; box-sizing: border-box; padding: 8px 8px 0 4px; font-size: 14px">Rappel</span>
+              
+                <span style="flex: none; width: 112px; box-sizing: border-box; padding: 8px 8px 0 4px; font-size: 14px">Coulisse</span>
+              
+                <span style="flex: none; width: 224px; box-sizing: border-box; padding: 8px 8px 0 4px; font-size: 14px">Fin de set</span>
+              
+                <span style="flex: none; width: 224px; box-sizing: border-box; padding: 8px 8px 0 4px; font-size: 14px">Le quai</span>
+              
+            </div>
+          </div>
+        </div>
+        <p style="margin: 0; font-size: 14px; color: #a3a3a3">Maintenez le clic sur les photos et faites glisser, ou utilisez les flèches.</p>
+      </nav>
+    </div>
+  </div>
+
+  <div style="margin-top: 16px">
+    <a href="#" style="display: block; background: #000000; color: #f2f2f0; padding: 24px 32px; text-align: center; font-size: 20px; text-decoration: none">Voir cette vue sur <span style="text-decoration: underline; text-underline-offset: 5px">Flickr</span> ↗</a>
+  </div>
+</div>
+
+</body>
+</html>
